@@ -18,7 +18,12 @@ const problems = checkPng(png);
 for (const p of problems) console.error(`entry.png: ${p}`);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-writeFileSync(join(outDir, 'entry.png'), png);
+const dest = join(outDir, 'entry.png');
+writeFileSync(dest, png);
+
+// One line on stdout so a local run shows what was written (the grader ignores it).
+const side = png.length >= 24 ? `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` : '?';
+console.log(`wrote ${dest}: ${png.length} bytes, ${side}${problems.length ? `, ${problems.length} problem(s)` : ''}`);
 
 /** Every way the buffer falls short of a whole PNG the gate takes; empty when it is fine. */
 function checkPng(b: Buffer): string[] {
