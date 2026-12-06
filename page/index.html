@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday 6 December 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body { background: #f4efe4; color: #16181d; font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; font-size: 11px; line-height: 1.25; }
+  .serif { font-family: 'DejaVu Serif', 'Liberation Serif', serif; }
+  .one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* masthead */
+  #mast { position: absolute; left: 0; top: 0; width: 1024px; height: 104px; background: #0e1c2f; color: #fff; padding: 7px 14px 0 14px; }
+  #kicker { font-size: 11.5px; letter-spacing: 1.6px; color: #f2c14e; font-weight: bold; }
+  #date { font-family: 'DejaVu Serif', serif; font-weight: bold; font-size: 61px; line-height: 66px; letter-spacing: -1.5px; }
+  #sub { font-size: 12.5px; color: #c9d3e0; font-style: italic; margin-top: 0px; }
+  #count { position: absolute; right: 12px; top: 9px; width: 132px; height: 86px; background: #c0262d; border-radius: 6px; text-align: center; padding-top: 6px; }
+  #count .big { font-family: 'DejaVu Serif', serif; font-size: 44px; font-weight: bold; line-height: 46px; }
+  #count .lab { font-size: 10.5px; letter-spacing: 1px; font-weight: bold; }
+
+  /* UTC strip */
+  #utc { position: absolute; left: 0; top: 104px; width: 1024px; height: 23px; background: #1d3352; color: #fff; display: flex; align-items: center; padding: 0 10px; gap: 12px; font-size: 10.5px; white-space: nowrap; }
+  #utc b { color: #f2c14e; }
+  #utc .tag { background: #f2c14e; color: #0e1c2f; font-weight: bold; padding: 1px 6px; border-radius: 3px; letter-spacing: .5px; }
+
+  /* numbers */
+  #nums { position: absolute; left: 10px; top: 130px; width: 1004px; height: 50px; display: flex; border-bottom: 2px solid #0e1c2f; }
+  #nums div { flex: 1; padding: 0 8px; border-left: 1px solid #cbbfa6; }
+  #nums div:first-child { border-left: none; }
+  #nums b { display: block; font-family: 'DejaVu Serif', serif; font-size: 25px; line-height: 28px; color: #c0262d; }
+  #nums span { font-size: 9.5px; color: #333; white-space: nowrap; }
+
+  /* leads */
+  #leads { position: absolute; left: 10px; top: 186px; width: 1004px; height: 266px; display: flex; gap: 8px; }
+  .lead { flex: 1; background: #fff; border: 1px solid #d6ccb8; border-top: 4px solid #c0262d; position: relative; }
+  .lead svg { display: block; width: 100%; height: 124px; }
+  .lead .txt { padding: 4px 8px 0 8px; height: 120px; overflow: hidden; }
+  .ltag { position: absolute; left: 0; right: 0; top: 98px; height: 26px; background: rgba(192,38,45,.94); color: #fff; font-weight: bold; font-size: 15px; letter-spacing: .6px; text-align: center; line-height: 26px; }
+  .lead .meta { font-size: 10px; font-weight: bold; letter-spacing: .6px; color: #c0262d; }
+  .lead .meta i { font-style: normal; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: #c0262d; color: #fff; text-align: center; line-height: 15px; margin-right: 4px; font-size: 10px; }
+  .lead h2 { font-family: 'DejaVu Serif', serif; font-size: 18px; line-height: 20.5px; margin: 2px 0 3px 0; letter-spacing: -.3px; }
+  .lead p { font-size: 11px; line-height: 14px; color: #222; }
+  .lead .src { position: absolute; left: 8px; right: 8px; bottom: 4px; font-size: 9.5px; color: #555; }
+
+  .chip { display: inline-block; font-size: 8.5px; font-weight: bold; letter-spacing: .5px; color: #fff; padding: 1px 4px; border-radius: 2px; margin-right: 4px; vertical-align: 1px; }
+  .c-off { background: #1f5fa8; } .c-con { background: #23824a; } .c-rep { background: #b7791f; } .c-clm { background: #c0262d; } .c-sch { background: #6b3fa0; }
+
+  /* cards */
+  #cards { position: absolute; left: 10px; top: 458px; width: 1004px; height: 246px; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 120px 120px; gap: 6px; }
+  .card { background: #fff; border: 1px solid #d6ccb8; position: relative; overflow: hidden; }
+  .card svg { display: block; width: 100%; height: 46px; }
+  .card .lab { position: absolute; left: 0; top: 0; right: 0; height: 15px; background: #c0262d; color: #fff; font-size: 10px; font-weight: bold; letter-spacing: .4px; padding: 1px 4px 0 18px; }
+  .card .lab i { position: absolute; left: 2px; top: 1px; width: 13px; height: 13px; border-radius: 50%; background: #fff; color: #c0262d; font-style: normal; text-align: center; line-height: 13px; font-size: 9px; }
+  .card h3 { font-size: 11.5px; line-height: 13.5px; padding: 3px 5px 0 5px; height: 30px; overflow: hidden; }
+  .card p { font-size: 9.5px; line-height: 11.5px; color: #333; padding: 1px 5px 0 5px; height: 25px; overflow: hidden; }
+  .card .src { position: absolute; left: 5px; right: 4px; bottom: 3px; font-size: 8.5px; color: #555; }
+
+  /* bottom */
+  #map { position: absolute; left: 10px; top: 710px; width: 336px; height: 242px; background: #fff; border: 1px solid #d6ccb8; }
+  #map h4, #briefs h4 { font-size: 11px; letter-spacing: .8px; padding: 4px 7px 2px 7px; color: #0e1c2f; }
+  #map svg { display: block; }
+  #regions { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 16px; display: flex; font-size: 9px; font-weight: bold; color: #fff; border-radius: 3px; overflow: hidden; }
+  #regions div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+
+  #briefs { position: absolute; left: 352px; top: 710px; width: 662px; height: 242px; background: #fff; border: 1px solid #d6ccb8; }
+  #blist { padding: 0 8px; }
+  #blist div { font-size: 10.5px; line-height: 13.6px; break-inside: avoid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #blist i { font-style: normal; display: inline-block; min-width: 15px; height: 13px; border-radius: 7px; color: #fff; font-size: 8.5px; text-align: center; line-height: 13px; margin-right: 3px; font-weight: bold; }
+  #blist em { font-style: normal; color: #777; font-size: 9px; }
+  #blist b { color: #0e1c2f; }
+
+  #check { position: absolute; left: 10px; top: 956px; width: 1004px; height: 41px; border: 2px solid #c0262d; background: #fff6f4; padding: 3px 8px; font-size: 10px; line-height: 13px; }
+  #check b { color: #c0262d; }
+  #foot { position: absolute; left: 10px; top: 1000px; width: 1004px; height: 20px; font-size: 9px; line-height: 10.5px; color: #444; }
+
+  /* region colours */
+  .r-me { background: #c0262d; } .r-eu { background: #1f5fa8; } .r-af { background: #b7791f; }
+  .r-am { background: #23824a; } .r-as { background: #6b3fa0; } .r-oc { background: #0f8a8a; } .r-gl { background: #555; }
+</style>
+</head>
+<body>
+
+<div id="mast">
+  <div id="kicker">THE WORLD ON ONE PAGE · EVERY STORY HAPPENED OR WAS FIRST REPORTED ON THIS DAY</div>
+  <div id="date">Sunday 6 December 2026</div>
+  <div id="sub" class="one" style="width:800px">Iran says 5 tankers burn in Hormuz · Israel targets Hamas's military chief · Eisenkot's midnight deadline · Wall Street goes 23/5</div>
+  <div id="count"><div class="lab">DATED STORIES</div><div class="big" id="nstories">0</div><div class="lab" id="nregions">CONTINENTS</div></div>
+</div>
+
+<div id="utc">
+  <span class="tag">SUNDAY · UTC</span>
+  <span><b>00:01</b> IRGC tanker claim</span>
+  <span><b>05:23</b> Israel confirms Gaza strike</span>
+  <span><b>13:00</b> F1 finale</span>
+  <span><b>14:00</b> Chess game 10</span>
+  <span><b>22:00</b> Israel mandate ends</span>
+  <span><b>02:00 Mon</b> Wall St goes 23/5</span>
+</div>
+
+<div id="nums">
+  <div><b>5</b><span>tankers on fire, IRGC claims</span></div>
+  <div><b>5th</b><span>Hamas armed-wing chief hit since '23</span></div>
+  <div><b>61</b><span>Knesset seats needed by midnight</span></div>
+  <div><b>80+</b><span>Lebanese troops hurt in protests</span></div>
+  <div><b>62</b><span>dead in Nigeria's Plateau state</span></div>
+  <div><b>$91.63</b><span>Brent crude at Friday's close</span></div>
+</div>
+
+<div id="leads">
+  <!-- 1 HORMUZ -->
+  <div class="lead" data-n="1" data-region="me" data-lon="56.4" data-lat="26.4">
+    <svg viewBox="0 0 330 124" preserveAspectRatio="none">
+      <rect width="330" height="124" fill="#0b1626"/>
+      <rect y="70" width="330" height="54" fill="#13314f"/>
+      <path d="M0 0 H330 V30 C280 40 240 26 200 36 C150 48 110 30 60 40 C30 46 10 40 0 44 Z" fill="#3a3326"/>
+      <path d="M230 124 C236 104 262 96 290 98 C310 98 322 84 330 76 V124 Z" fill="#3a3326"/>
+      <text x="12" y="20" fill="#d9c9a3" font-size="11" font-weight="bold" font-family="DejaVu Sans">IRAN</text>
+      <text x="290" y="92" fill="#d9c9a3" font-size="11" font-weight="bold" font-family="DejaVu Sans">OMAN</text>
+      <g id="tankers"></g>
+      <rect x="0" y="0" width="330" height="0" fill="none"/>
+    </svg>
+    <div class="ltag">5 TANKERS ABLAZE, IRAN SAYS</div>
+    <div class="txt">
+      <div class="meta"><i>1</i>MIDDLE EAST · STRAIT OF HORMUZ</div>
+      <h2>Iran says five oil tankers are burning in Hormuz</h2>
+      <p>IRGC navy says the ships used "unauthorised routes" and were hit by blasts and fire east of the strait. No independent confirmation yet.</p>
+    </div>
+    <div class="src"><span class="chip c-clm">CLAIM</span>IRGC via Middle East Eye 00:01 GMT, Defense Post</div>
+  </div>
+
+  <!-- 2 GAZA -->
+  <div class="lead" data-n="2" data-region="me" data-lon="34.45" data-lat="31.5">
+    <svg viewBox="0 0 330 124" preserveAspectRatio="none">
+      <rect width="330" height="124" fill="#1a1420"/>
+      <circle cx="270" cy="30" r="13" fill="#e8dcc0" opacity=".85"/>
+      <g fill="#2e2a33">
+        <rect x="10" y="66" width="40" height="58"/><rect x="54" y="52" width="34" height="72"/><rect x="92" y="74" width="30" height="50"/>
+        <rect x="200" y="60" width="38" height="64"/><rect x="242" y="78" width="40" height="46"/><rect x="286" y="58" width="36" height="66"/>
+      </g>
+      <path d="M128 124 V80 L140 70 L150 84 L160 64 L172 82 L184 72 L194 124 Z" fill="#4a3a33"/>
+      <g fill="#ff8a2a" opacity=".9"><circle cx="160" cy="70" r="16"/></g>
+      <g fill="#ffd36b"><circle cx="160" cy="72" r="8"/></g>
+      <g stroke="#ffd36b" stroke-width="2" fill="none" opacity=".9">
+        <circle cx="160" cy="70" r="27"/><line x1="160" y1="36" x2="160" y2="50"/><line x1="160" y1="90" x2="160" y2="104"/><line x1="126" y1="70" x2="140" y2="70"/><line x1="180" y1="70" x2="194" y2="70"/>
+      </g>
+      <g fill="#59616e" opacity=".9"><circle cx="40" cy="42" r="3"/><circle cx="100" cy="36" r="2"/></g>
+      <text x="8" y="20" fill="#e8dcc0" font-size="11" font-weight="bold" font-family="DejaVu Sans" stroke="#1a1420" stroke-width="3" paint-order="stroke">GAZA CITY</text>
+    </svg>
+    <div class="ltag">HAMAS MILITARY CHIEF TARGETED</div>
+    <div class="txt">
+      <div class="meta"><i>2</i>MIDDLE EAST · GAZA</div>
+      <h2>Israel strikes Hamas military chief Nafez Sabih</h2>
+      <p>The PM's office confirms the overnight strike but not his death. He is the fifth head of Hamas's armed wing targeted since 2023.</p>
+    </div>
+    <div class="src"><span class="chip c-off">OFFICIAL</span>Israeli PMO via Jerusalem Post, Times of Israel</div>
+  </div>
+
+  <!-- 3 ISRAEL -->
+  <div class="lead" data-n="3" data-region="me" data-lon="35.2" data-lat="31.8">
+    <svg viewBox="0 0 330 124" preserveAspectRatio="none">
+      <rect width="330" height="124" fill="#14233a"/>
+      <rect x="20" y="64" width="190" height="60" fill="#d8cdb4"/>
+      <g fill="#b9ab8c"><rect x="30" y="72" width="12" height="52"/><rect x="52" y="72" width="12" height="52"/><rect x="74" y="72" width="12" height="52"/><rect x="96" y="72" width="12" height="52"/><rect x="118" y="72" width="12" height="52"/><rect x="140" y="72" width="12" height="52"/><rect x="162" y="72" width="12" height="52"/><rect x="184" y="72" width="12" height="52"/></g>
+      <rect x="14" y="58" width="202" height="8" fill="#efe6d0"/>
+      <text x="115" y="54" text-anchor="middle" fill="#efe6d0" font-size="10" font-weight="bold" font-family="DejaVu Sans" stroke="#14233a" stroke-width="3" paint-order="stroke">KNESSET</text>
+      <circle cx="272" cy="72" r="38" fill="#f4efe4" stroke="#c0262d" stroke-width="5"/>
+      <g stroke="#14233a" stroke-width="2"><line x1="272" y1="38" x2="272" y2="44"/><line x1="306" y1="72" x2="300" y2="72"/><line x1="272" y1="106" x2="272" y2="100"/><line x1="238" y1="72" x2="244" y2="72"/></g>
+      <line x1="272" y1="72" x2="270" y2="45" stroke="#14233a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="272" y1="72" x2="268" y2="50" stroke="#c0262d" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="272" y="92" text-anchor="middle" fill="#c0262d" font-size="10" font-weight="bold" font-family="DejaVu Sans">23:59</text>
+    </svg>
+    <div class="ltag">MANDATE ENDS AT MIDNIGHT</div>
+    <div class="txt">
+      <div class="meta"><i>3</i>MIDDLE EAST · ISRAEL</div>
+      <h2>Eisenkot's deadline to oust Netanyahu is midnight</h2>
+      <p>Ynet: he will announce a minority government even without the ultra-Orthodox, relying on the Arab Joint List to abstain.</p>
+    </div>
+    <div class="src"><span class="chip c-sch">TODAY</span>Reuters, Ynet, Al Jazeera, Times of Israel</div>
+  </div>
+</div>
+
+<div id="cards">
+  <div class="card" data-n="4" data-region="me" data-lon="51.5" data-lat="25.3">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><rect x="38" y="30" width="86" height="10" rx="5" fill="#7a5a3a"/><g fill="#1d3352"><circle cx="46" cy="26" r="5"/><circle cx="64" cy="24" r="5"/><circle cx="82" cy="23" r="5"/><circle cx="100" cy="24" r="5"/><circle cx="118" cy="26" r="5"/><circle cx="81" cy="44" r="5"/></g><text x="156" y="46" text-anchor="end" font-size="11" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">6 FMs</text></svg>
+    <div class="lab"><i>4</i>DOHA FORUM</div>
+    <h3>Saudi, Iran and 4 more FMs urge diplomacy</h3>
+    <p>Qatar, Turkiye, Egypt and Pakistan join the call at Doha.</p>
+    <div class="src one"><span class="chip c-off">OFFICIAL</span>Saudi FM, Al Jazeera</div>
+  </div>
+  <div class="card" data-n="5" data-region="me" data-lon="35.5" data-lat="33.9">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><g fill="#3b3b3b"><circle cx="20" cy="30" r="5"/><rect x="15" y="35" width="10" height="15"/><circle cx="36" cy="28" r="5"/><rect x="31" y="33" width="10" height="17"/><circle cx="52" cy="31" r="5"/><rect x="47" y="36" width="10" height="14"/></g><g fill="#3f6b3a"><rect x="96" y="26" width="11" height="24"/><rect x="112" y="26" width="11" height="24"/><rect x="128" y="26" width="11" height="24"/></g><rect x="90" y="28" width="56" height="4" fill="#2b4a28"/><text x="74" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">80+</text></svg>
+    <div class="lab"><i>5</i>LEBANON</div>
+    <h3>Hezbollah vows protests with no end date</h3>
+    <p>PM Salam says 80+ troops were hurt: "acts of war".</p>
+    <div class="src one"><span class="chip c-rep">REPORTED</span>Haaretz, Anadolu</div>
+  </div>
+  <div class="card" data-n="6" data-region="af" data-lon="-16.6" data-lat="13.45">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><g><rect x="18" y="22" width="22" height="26" rx="4" fill="#d4a52a"/><rect x="46" y="22" width="22" height="26" rx="4" fill="#2f5d9e"/><rect x="74" y="22" width="22" height="26" rx="4" fill="#b23a3a"/></g><g fill="#9fd0e8" stroke="#567" stroke-width=".6"><circle cx="29" cy="18" r="3"/><circle cx="57" cy="17" r="3"/></g><text x="156" y="44" text-anchor="end" font-size="12" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">38%</text></svg>
+    <div class="lab"><i>6</i>THE GAMBIA</div>
+    <h3>Marble count under way; Barrow leads</h3>
+    <p>38% in the first seats counted; result due today.</p>
+    <div class="src one"><span class="chip c-rep">REPORTED</span>IEC, Gambia Journal</div>
+  </div>
+  <div class="card" data-n="7" data-region="am" data-lon="-69.7" data-lat="9.0">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><rect y="42" width="162" height="8" fill="#8b8b83"/><path d="M34 40 h56 v-10 l-10 -10 h-30 l-10 10 h-6 z" fill="#f4f4f4" stroke="#333"/><circle cx="46" cy="42" r="5" fill="#222"/><circle cx="80" cy="42" r="5" fill="#222"/><path d="M58 22 l6 6 l-8 2 z" fill="#c0262d"/><g stroke="#c0262d" stroke-width="2"><line x1="104" y1="18" x2="112" y2="28"/><line x1="112" y1="18" x2="104" y2="28"/></g><text x="156" y="36" text-anchor="end" font-size="10" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">CONVOY</text></svg>
+    <div class="lab"><i>7</i>VENEZUELA</div>
+    <h3>Rodríguez urges calm after Machado convoy hit</h3>
+    <p>Chavistas dented the opposition cars; no one hurt.</p>
+    <div class="src one"><span class="chip c-con">CONFIRMED</span>CGTN, RTVE</div>
+  </div>
+  <div class="card" data-n="8" data-region="af" data-lon="8.9" data-lat="9.6">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><g fill="#6b5a45"><path d="M14 48 v-14 l12 -10 l12 10 v14 z"/><path d="M50 48 v-12 l10 -8 l10 8 v12 z"/><path d="M80 48 v-14 l12 -10 l12 10 v14 z"/></g><g fill="#ff8a2a"><path d="M22 26 q4 -10 8 0 z"/><path d="M88 26 q4 -12 8 0 z"/></g><text x="156" y="44" text-anchor="end" font-size="15" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">62</text></svg>
+    <div class="lab"><i>8</i>NIGERIA</div>
+    <h3>Plateau toll hits 62; campaigns halted</h3>
+    <p>Over 1,000 homes burnt in Barkin Ladi area.</p>
+    <div class="src one"><span class="chip c-rep">REPORTED</span>ThisDay, Anadolu</div>
+  </div>
+  <div class="card" data-n="9" data-region="am" data-lon="-74" data-lat="40.7">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#0e1c2f"/><circle cx="34" cy="31" r="15" fill="#f4efe4"/><line x1="34" y1="31" x2="34" y2="20" stroke="#0e1c2f" stroke-width="2"/><line x1="34" y1="31" x2="42" y2="31" stroke="#0e1c2f" stroke-width="2"/><polyline points="62,44 80,36 94,40 112,26 128,30 152,18" fill="none" stroke="#5fd18b" stroke-width="2.5"/><text x="154" y="46" text-anchor="end" font-size="13" font-weight="bold" fill="#f2c14e" font-family="DejaVu Sans">23/5</text></svg>
+    <div class="lab"><i>9</i>US MARKETS</div>
+    <h3>Nasdaq, NYSE Arca open 23 hours a day</h3>
+    <p>The first near-round-the-clock session opens 9pm ET.</p>
+    <div class="src one"><span class="chip c-off">OFFICIAL</span>Nasdaq trader alert</div>
+  </div>
+
+  <div class="card" data-n="10" data-region="me" data-lon="54.6" data-lat="24.47">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#2a2d33"/><rect y="34" width="162" height="16" fill="#44474e"/><g fill="#fff"><rect x="0" y="41" width="14" height="2"/><rect x="26" y="41" width="14" height="2"/><rect x="52" y="41" width="14" height="2"/><rect x="78" y="41" width="14" height="2"/></g><path d="M58 36 h50 l8 -6 h-20 l-6 -6 h-18 l-6 6 h-8 z" fill="#1e3a8a"/><circle cx="68" cy="37" r="5" fill="#111"/><circle cx="102" cy="37" r="5" fill="#111"/><text x="154" y="30" text-anchor="end" font-size="13" font-weight="bold" fill="#f2c14e" font-family="DejaVu Sans">P1</text></svg>
+    <div class="lab"><i>10</i>ABU DHABI · F1</div>
+    <h3>Season finale: Hadjar starts on pole</h3>
+    <p>Lights out 13:00 UTC; Antonelli is already champion.</p>
+    <div class="src one"><span class="chip c-sch">TODAY</span>Formula1.com</div>
+  </div>
+  <div class="card" data-n="11" data-region="eu" data-lon="6.14" data-lat="46.2">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><g><rect x="14" y="16" width="64" height="32" fill="#f4efe4" stroke="#333"/><g fill="#5a4632"><rect x="14" y="16" width="8" height="8"/><rect x="30" y="16" width="8" height="8"/><rect x="46" y="16" width="8" height="8"/><rect x="62" y="16" width="8" height="8"/><rect x="22" y="24" width="8" height="8"/><rect x="38" y="24" width="8" height="8"/><rect x="54" y="24" width="8" height="8"/><rect x="70" y="24" width="8" height="8"/><rect x="14" y="32" width="8" height="8"/><rect x="30" y="32" width="8" height="8"/><rect x="46" y="32" width="8" height="8"/><rect x="62" y="32" width="8" height="8"/><rect x="22" y="40" width="8" height="8"/><rect x="38" y="40" width="8" height="8"/><rect x="54" y="40" width="8" height="8"/><rect x="70" y="40" width="8" height="8"/></g></g><text x="156" y="44" text-anchor="end" font-size="13" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">5½–3½</text></svg>
+    <div class="lab"><i>11</i>CHESS · GENEVA</div>
+    <h3>Title game 10: Sindarov leads Gukesh</h3>
+    <p>Starts 15:00 CET; first to 7½ points wins.</p>
+    <div class="src one"><span class="chip c-sch">TODAY</span>FIDE</div>
+  </div>
+  <div class="card" data-n="12" data-region="eu" data-lon="-1.08" data-lat="53.96">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#1f6b3a"/><rect x="0" y="0" width="162" height="6" fill="#5a3a22"/><rect x="0" y="44" width="162" height="6" fill="#5a3a22"/><circle cx="40" cy="28" r="5" fill="#c0262d"/><circle cx="52" cy="24" r="5" fill="#c0262d"/><circle cx="52" cy="33" r="5" fill="#c0262d"/><circle cx="90" cy="28" r="5" fill="#fff"/><line x1="96" y1="29" x2="146" y2="38" stroke="#d9b77a" stroke-width="3"/><text x="114" y="24" font-size="10" font-weight="bold" fill="#f2c14e" font-family="DejaVu Sans">YORK</text></svg>
+    <div class="lab"><i>12</i>SNOOKER · UK</div>
+    <h3>UK final: Judd Trump v Wu Yize</h3>
+    <p>Wu becomes world No 1 whatever the result.</p>
+    <div class="src one"><span class="chip c-sch">TODAY</span>WST, ESPN</div>
+  </div>
+  <div class="card" data-n="13" data-region="oc" data-lon="147.9" data-lat="-42.5">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#f6c46a"/><circle cx="30" cy="24" r="12" fill="#e8582a"/><g stroke="#e8582a" stroke-width="2"><line x1="30" y1="4" x2="30" y2="9"/><line x1="10" y1="24" x2="15" y2="24"/><line x1="45" y1="24" x2="50" y2="24"/><line x1="16" y1="10" x2="19" y2="13"/><line x1="44" y1="10" x2="41" y2="13"/></g><path d="M70 50 q6 -16 12 -6 q4 -12 10 0 q6 -14 12 2 v4 z" fill="#c0262d"/><text x="156" y="30" text-anchor="end" font-size="14" font-weight="bold" fill="#7a1a10" font-family="DejaVu Sans">40°C+</text></svg>
+    <div class="lab"><i>13</i>AUSTRALIA</div>
+    <h3>Heat returns; Tasmania back-burns</h3>
+    <p>Crews back-burn ahead of 100 km/h gusts.</p>
+    <div class="src one"><span class="chip c-off">OFFICIAL</span>TFS, ABC</div>
+  </div>
+  <div class="card" data-n="14" data-region="am" data-lon="-86.5" data-lat="35.5">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#5b6470"/><path d="M0 14 q30 -14 60 -2 q30 -12 60 0 q24 -10 42 -4 v10 h-162 z" fill="#2e333b"/><path d="M78 18 h22 l-4 8 h-14 z M82 26 h14 l-3 8 h-8 z M85 34 h8 l-2 8 h-4 z" fill="#c9ced6"/><text x="156" y="46" text-anchor="end" font-size="11" font-weight="bold" fill="#ffd36b" font-family="DejaVu Sans">LEVEL 3</text></svg>
+    <div class="lab"><i>14</i>US SOUTH</div>
+    <h3>Tornado and flash-flood threat</h3>
+    <p>Level 3 of 5 risk from Mississippi to Kentucky.</p>
+    <div class="src one"><span class="chip c-off">OFFICIAL</span>NOAA SPC</div>
+  </div>
+  <div class="card" data-n="15" data-region="gl" data-lon="-122.4" data-lat="37.8">
+    <svg viewBox="0 0 162 50" preserveAspectRatio="none"><rect width="162" height="50" fill="#e9e2d2"/><path d="M26 24 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="#333" stroke-width="4"/><rect x="20" y="24" width="32" height="22" rx="3" fill="#d4a52a"/><path d="M36 28 l-3 7 h5 l-3 8" stroke="#0e1c2f" stroke-width="2" fill="none"/><text x="62" y="30" font-size="9" font-family="DejaVu Sans Mono" fill="#555">RSA?</text><text x="62" y="42" font-size="9" font-family="DejaVu Sans Mono" fill="#555">ECC?</text><text x="156" y="46" text-anchor="end" font-size="11" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">FLAWS</text></svg>
+    <div class="lab"><i>15</i>AI · SECURITY</div>
+    <h3>AI models find flaws in web encryption</h3>
+    <p>OpenAI and Anthropic; post-quantum unaffected.</p>
+    <div class="src one"><span class="chip c-con">CONFIRMED</span>Axios, labs</div>
+  </div>
+</div>
+
+<div id="map">
+  <h4>WHERE IT HAPPENED · pins = story numbers</h4>
+  <svg id="mapsvg" width="334" height="200" viewBox="0 0 334 200"></svg>
+  <div id="regions"></div>
+</div>
+
+<div id="briefs">
+  <h4>ALSO ON SUNDAY 6 DECEMBER</h4>
+  <div id="blist" data-fit style="height:218px">
+    <div data-n="16" data-region="eu" data-lon="35.9" data-lat="56.9"><b>Ukraine:</b> drones and missiles hit a chemical plant in Russia's Tver on Armed Forces Day <em>Kyiv Independent</em></div>
+    <div data-n="17" data-region="eu" data-lon="-0.13" data-lat="51.5"><b>UK:</b> MI6 chief warns Moscow is pouring money into AI-boosted lies <em>Reuters</em></div>
+    <div data-n="18" data-region="eu" data-lon="-1.3" data-lat="52.4"><b>UK:</b> Badenoch calls a Netflix licence-fee levy "wrong and unfair" <em>BBC</em></div>
+    <div data-n="19" data-region="oc" data-lon="149.1" data-lat="-35.3"><b>Australia:</b> Albanese condemns Pakistan mine siege that killed an Australian <em>ABC</em></div>
+    <div data-n="20" data-region="as" data-lon="77.2" data-lat="28.6"><b>India:</b> Modi and Murmu honour Ambedkar, 70 years after his death <em>The Hindu</em></div>
+    <div data-n="21" data-region="as" data-lon="127.0" data-lat="37.5"><b>Korea/Japan:</b> Hegseth hails Seoul's 3.5% pledge, presses Tokyo <em>JoongAng</em></div>
+    <div data-n="22" data-region="as" data-lon="116.4" data-lat="39.9"><b>China:</b> Tianwen-2 announces its first asteroid sample, from Kamo'oalewa <em>CNSA</em></div>
+    <div data-n="23" data-region="me" data-lon="34.3" data-lat="31.35"><b>Gaza:</b> Israeli fire wounds 7 Palestinians across the strip despite truce <em>Anadolu</em></div>
+    <div data-n="24" data-region="af" data-lon="34.4" data-lat="11.8"><b>Sudan:</b> RSF drones hit civilian sites in Blue Nile state <em>Sudan Tribune</em></div>
+    <div data-n="25" data-region="me" data-lon="51.6" data-lat="25.2"><b>Iran:</b> Araghchi at Doha Forum: lack of trust blocks a deal with the US <em>Al Jazeera</em></div>
+    <div data-n="26" data-region="as" data-lon="139.7" data-lat="35.7"><b>Japan:</b> weather agency warns of heavy rain and lightning, west and east <em>Kyodo</em></div>
+    <div data-n="27" data-region="eu" data-lon="12.45" data-lat="41.9"><b>Vatican:</b> Pope Leo leads the Angelus, visits Rome parish of Sant'Eligio <em>Vatican</em></div>
+    <div data-n="28" data-region="as" data-lon="121.0" data-lat="24.5"><b>Taiwan:</b> 7 PLA navy ships and 2 aircraft tracked around the island <em>Taiwan MND</em></div>
+    <div data-n="29" data-region="gl" data-lon="-40" data-lat="20"><b>Crypto:</b> Bitcoin trades near $43,000, down 2.6% on the day <em>InteractiveCrypto</em></div>
+    <div data-n="30" data-region="eu" data-lon="24.9" data-lat="60.2"><b>Finland:</b> marks its 109th Independence Day; Spain its Constitution Day <em>official</em></div>
+  </div>
+</div>
+
+<div id="check"><b>DATE CHECK — left out, happened before Sunday:</b> Azores flash floods (Sat 5) · Reko Diq mine siege, 8 dead (Sat 5) · Gambia polling day (Sat 5) · US F-16 lost near Hormuz (Fri 4) · China water-cannons Philippine ship (Sat 5) · Papua riots, 64 dead (Tue–Wed) · UAE quits Sudan "Quad" (Wed 2)</div>
+<div id="foot">Each story above happened, was first reported, or is scheduled on Sunday 6 Dec 2026 (any time zone); times UTC. OFFICIAL = the authority's own word · CONFIRMED = several outlets · REPORTED = one side or outlet · CLAIM = unverified · TODAY = scheduled. All drawings original; not photographs.</div>
+
+<script>
+// Tankers for lead 1: five hulls, each with fire and smoke.
+(() => {
+  const g = document.getElementById('tankers');
+  const spots = [[30, 84], [92, 76], [150, 90], [206, 74], [250, 60]];
+  let s = '';
+  for (const [x, y] of spots) {
+    s += `<path d="M${x} ${y} h44 l-5 8 h-36 z" fill="#2a2a2a" stroke="#8a8a8a" stroke-width=".6"/>`;
+    s += `<rect x="${x + 30}" y="${y - 6}" width="8" height="6" fill="#444"/>`;
+    s += `<path d="M${x + 8} ${y} q4 -16 8 -6 q3 -12 7 0 q4 -10 6 0 z" fill="#ff7a1a"/>`;
+    s += `<path d="M${x + 12} ${y} q3 -8 5 -2 q2 -6 4 2 z" fill="#ffd36b"/>`;
+    s += `<ellipse cx="${x + 18}" cy="${y - 22}" rx="12" ry="7" fill="#555" opacity=".55"/>`;
+    s += `<ellipse cx="${x + 24}" cy="${y - 32}" rx="9" ry="5" fill="#666" opacity=".4"/>`;
+  }
+  g.innerHTML = s;
+})();
+
+// Map, region bar and counts are computed from the stories' own tags so they cannot disagree with the page.
+(() => {
+  const W = 334, H = 200, L0 = -128, L1 = 163, T0 = 70, T1 = -47;
+  const X = (lon) => ((lon - L0) / (L1 - L0)) * W;
+  const Y = (lat) => ((T0 - lat) / (T0 - T1)) * H;
+  const land = [
+    [[-168,66],[-140,70],[-110,72],[-85,70],[-75,62],[-62,58],[-55,50],[-66,44],[-70,41],[-76,35],[-81,31],[-80,25],[-82,28],[-84,30],[-90,29],[-97,27],[-97,22],[-92,18],[-87,21],[-88,15],[-83,9],[-79,8],[-86,12],[-92,15],[-105,20],[-110,24],[-112,31],[-117,33],[-124,40],[-124,48],[-133,56],[-150,60],[-165,60]],
+    [[-79,8],[-72,12],[-62,10],[-52,5],[-35,-5],[-39,-15],[-48,-26],[-58,-35],[-65,-42],[-68,-52],[-74,-50],[-73,-38],[-71,-18],[-81,-5],[-78,2]],
+    [[-50,60],[-40,65],[-22,70],[-30,76],[-60,78],[-70,76],[-55,68]],
+    [[-10,36],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[10,57],[5,60],[8,63],[15,68],[25,71],[40,68],[45,62],[50,55],[40,45],[30,46],[28,41],[22,37],[18,40],[12,44],[15,38],[8,44],[3,43],[-5,36]],
+    [[-5,50],[1,51],[2,53],[-2,56],[-3,58.5],[-6,57],[-5,54],[-4,52]],
+    [[-17,15],[-16,22],[-10,30],[-6,36],[10,37],[20,32],[32,31],[34,28],[38,18],[43,12],[51,11],[42,0],[40,-10],[35,-24],[27,-34],[18,-34],[12,-18],[13,-5],[9,4],[0,5],[-8,4],[-13,8]],
+    [[44,-12],[50,-15],[47,-25],[43,-22]],
+    [[28,41],[36,36],[35,32],[34,28],[44,12],[52,16],[56,22],[58,25],[52,25],[48,30],[56,27],[62,25],[67,24],[73,21],[77,8],[80,15],[88,22],[92,22],[98,16],[100,8],[104,2],[105,10],[109,12],[108,21],[118,24],[122,31],[121,39],[125,40],[129,35],[130,43],[141,48],[140,54],[160,60],[180,66],[180,72],[140,73],[110,76],[80,73],[68,70],[60,68],[50,68],[45,62],[50,55],[40,45],[48,42],[42,40]],
+    [[130,31],[135,34],[140,35],[142,40],[141,45],[145,44],[140,41],[136,37],[132,34]],
+    [[95,5],[105,-6],[115,-8],[120,-9],[110,-3],[104,0]],
+    [[109,1],[117,7],[119,1],[116,-4],[110,-3]],
+    [[114,-22],[122,-18],[131,-12],[137,-12],[142,-11],[146,-19],[153,-26],[151,-34],[146,-39],[140,-38],[135,-35],[129,-32],[115,-34]],
+    [[145,-41],[148,-41],[147.5,-43.5],[145.5,-43]],
+  ];
+  const colours = { me: '#c0262d', eu: '#1f5fa8', af: '#b7791f', am: '#23824a', as: '#6b3fa0', oc: '#0f8a8a', gl: '#555' };
+  const names = { me: 'MIDEAST', eu: 'EUROPE', af: 'AFRICA', am: 'AMERICAS', as: 'ASIA', oc: 'OCEANIA', gl: 'GLOBAL' };
+  const short = { me: 'ME', eu: 'EU', af: 'AFR', am: 'AMER', as: 'ASIA', oc: 'OCE', gl: 'GLB' };
+  let svg = `<rect width="${W}" height="${H}" fill="#dbe7ee"/>`;
+  for (const poly of land) svg += `<polygon points="${poly.map(([a, b]) => X(a).toFixed(1) + ',' + Y(b).toFixed(1)).join(' ')}" fill="#e8dfc9" stroke="#b5a888" stroke-width=".6"/>`;
+
+  const stories = [...document.querySelectorAll('[data-n]')].map((el) => ({ n: +el.dataset.n, r: el.dataset.region, lon: +el.dataset.lon, lat: +el.dataset.lat }));
+  // Middle East cluster goes in a zoom box over the empty Indian Ocean so its pins stay readable.
+  const Z = { lon0: 33, lon1: 58, lat0: 35, lat1: 22, x: 186, y: 126, w: 96, h: 70 };
+  const zx = (lon) => Z.x + 6 + ((lon - Z.lon0) / (Z.lon1 - Z.lon0)) * (Z.w - 12);
+  const zy = (lat) => Z.y + 8 + ((Z.lat0 - lat) / (Z.lat0 - Z.lat1)) * (Z.h - 20);
+  const inZoom = (s) => s.lon >= Z.lon0 && s.lon <= Z.lon1 && s.lat <= Z.lat0 && s.lat >= Z.lat1;
+  svg += `<rect x="${X(Z.lon0)}" y="${Y(Z.lat0)}" width="${X(Z.lon1) - X(Z.lon0)}" height="${Y(Z.lat1) - Y(Z.lat0)}" fill="none" stroke="#c0262d" stroke-width="1" stroke-dasharray="2 1"/>`;
+  svg += `<line x1="${X(Z.lon1)}" y1="${Y(Z.lat1)}" x2="${Z.x + 30}" y2="${Z.y}" stroke="#c0262d" stroke-width=".8"/>`;
+  svg += `<rect x="${Z.x}" y="${Z.y}" width="${Z.w}" height="${Z.h}" fill="#dbe7ee" stroke="#c0262d" stroke-width="1.2"/>`;
+  svg += `<clipPath id="zc"><rect x="${Z.x}" y="${Z.y}" width="${Z.w}" height="${Z.h}"/></clipPath><g clip-path="url(#zc)">` + land.map((poly) => `<polygon points="${poly.map(([a, b]) => zx(a).toFixed(1) + ',' + zy(b).toFixed(1)).join(' ')}" fill="#e8dfc9" stroke="#b5a888" stroke-width=".6"/>`).join('') + '</g>';
+  svg += `<text x="${Z.x + Z.w - 3}" text-anchor="end" y="${Z.y + Z.h - 3}" font-size="7.5" font-weight="bold" fill="#c0262d" font-family="DejaVu Sans">MIDDLE EAST</text>`;
+  const pin = (x, y, s, r) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${colours[s.r]}" stroke="#fff" stroke-width="1"/><text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="${r > 6 ? 8.5 : 7.5}" font-weight="bold" fill="#fff" font-family="DejaVu Sans">${s.n}</text>`;
+  const placed = [];
+  const nudge = (x, y, r) => { for (let k = 0; k < 12; k++) { if (!placed.some(([a, b]) => Math.hypot(a - x, b - y) < 2 * r)) break; y += 3; x += (k % 2 ? -5 : 5); } placed.push([x, y]); return [x, y]; };
+  for (const s of stories.filter((s) => !inZoom(s) && s.r !== 'gl')) { const r = s.n <= 15 ? 7 : 6; const [x, y] = nudge(X(s.lon), Y(s.lat), r); svg += pin(x, y, s, r); }
+  // Hand-set offsets inside the zoom so the close-together Levant pins do not sit on one another.
+  const off = { 2: [-6, 4], 23: [-5, 17], 3: [9, 6], 5: [3, -4], 4: [-9, 0], 25: [3, 13], 10: [8, 3], 1: [4, -7] };
+  for (const s of stories.filter(inZoom)) {
+    const [dx, dy] = off[s.n] || [0, 0]; const r = s.n <= 15 ? 7 : 6;
+    svg += pin(zx(s.lon) + dx, zy(s.lat) + dy, s, r);
+  }
+  document.getElementById('mapsvg').innerHTML = svg;
+
+  const counts = {};
+  for (const s of stories) counts[s.r] = (counts[s.r] || 0) + 1;
+  const order = ['me', 'eu', 'as', 'am', 'af', 'oc', 'gl'].filter((k) => counts[k]);
+  const per = 322 / stories.length;
+  document.getElementById('regions').innerHTML = order.map((k) => `<div style="flex:${counts[k]};background:${colours[k]}">${counts[k] * per > names[k].length * 6.2 + 14 ? names[k] + ' ' : counts[k] * per > short[k].length * 6.2 + 12 ? short[k] + ' ' : ''}${counts[k]}</div>`).join('');
+  document.getElementById('nstories').textContent = stories.length;
+  document.getElementById('nregions').textContent = `${order.filter((k) => k !== 'gl').length} CONTINENTS`;
+  for (const el of document.querySelectorAll('#blist div')) {
+    const i = document.createElement('i'); i.textContent = el.dataset.n; i.style.background = colours[el.dataset.region]; el.prepend(i);
+  }
+})();
+</script>
+</body>
+</html>
